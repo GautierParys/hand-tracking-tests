@@ -7,7 +7,7 @@ let hands = [];
 const modelOption = {
   maxHands: 1,
   flipped: true,
-  runtime: "tfjs",
+  runtime: "mediapipe",
   modelType: "full",
   detectorModelUrl: undefined, //default to use the tf.hub model
   landmarkModelUrl: undefined, //default to use the tf.hub model
@@ -22,7 +22,10 @@ function preload() {
 
 function setup() {
   const height = windowHeight;
-  const width = height * (16/9);
+const width = height * (16/9);
+
+const heightRatio = height / 480;
+const widthRatio = width / 640;
   createCanvas(width, height);
 
   video = createCapture(VIDEO, {flipped: true});
@@ -33,6 +36,11 @@ function setup() {
 }
 
 function draw() {
+  const height = windowHeight;
+const width = height * (16/9);
+
+const heightRatio = height / 480;
+const widthRatio = width / 640;
   background(220);
   noStroke();
   fill(0, 255, 0);
@@ -45,12 +53,12 @@ function draw() {
     let thumb = hands[0].thumb_tip;
 
     // Calcule la distance entre l'index et le pouce
-    let distance = dist(finger.x, finger.y, thumb.x, thumb.y);
+    let distance = dist(finger.x * widthRatio, finger.y * heightRatio, thumb.x * widthRatio, thumb.y * heightRatio);
 
     // Regarde si la distance entre l'index et le pouce est inférieure à 35
     if (distance <= 35) {
       // Place un cercle sur le bout de l'index lorsque la condition est vraie
-      circle(finger.x, finger.y, 60);
+      circle(finger.x * widthRatio, finger.y * heightRatio, 60);
     }
 
 
@@ -59,7 +67,7 @@ function draw() {
     if (hand.confidence > 0.1) {  //Si le model a une confiance supréieure à 0.1 / 1 par rapport à la détection de la main
       for (let i = 0; i < hand.keypoints.length; i++) { // Boucle à travers tout les keypoint (points détectés de la main)
         let keypoint = hand.keypoints[i]; // Place le keypoint actuel de la boucle dans un objet nommé "keypoint"
-        circle(keypoint.x, keypoint.y, 10); // Place un cercle vert à la position x, y de ce keypoint afin de le visualiser
+        circle(keypoint.x * widthRatio, keypoint.y * heightRatio, 10); // Place un cercle vert à la position x, y de ce keypoint afin de le visualiser
       }
     }
 
@@ -71,4 +79,5 @@ function draw() {
 // Permet de retourner les résultats du tracking de la main dans l'objet hands pour pouvoir les réutiliser
 function gotHands(results) {
   hands = results;
+  console.log(hands);
 }
