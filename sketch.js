@@ -22,13 +22,13 @@ function preload() {
 
 function setup() {
   const height = windowHeight;
-const width = height * (16/9);
+  const width = height * (16 / 9);
 
-const heightRatio = height / 480;
-const widthRatio = width / 640;
+  const heightRatio = height / 480;
+  const widthRatio = width / 640;
   createCanvas(width, height);
 
-  video = createCapture(VIDEO, {flipped: true});
+  video = createCapture(VIDEO, { flipped: true });
   video.size(width, height);
   video.hide();
 
@@ -37,10 +37,10 @@ const widthRatio = width / 640;
 
 function draw() {
   const height = windowHeight;
-const width = height * (16/9);
+  const width = height * (16 / 9);
 
-const heightRatio = height / 480;
-const widthRatio = width / 640;
+  const heightRatio = height / 480;
+  const widthRatio = width / 640;
   background(220);
   noStroke();
   fill(0, 255, 0);
